@@ -135,7 +135,7 @@ flowchart LR
 ## Stack tecnológico
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=java,spring,python,postgres,docker,git,github,aws" />
+  <img src="https://skillicons.dev/icons?i=java,spring,python,docker,git,github,aws" />
 </p>
 
 | Categoría | Tecnologías |
