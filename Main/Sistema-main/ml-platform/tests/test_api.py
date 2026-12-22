@@ -34,10 +34,28 @@ def test_training_features_use_real_forecast_dates_and_targets():
     assert first_valid["month"] == (first_valid["fecha"] + pd.Timedelta(days=1)).month
     assert first_valid["target_7"] == sum(range(int(first_valid.name + 1), int(first_valid.name + 8)))
 
-def test_catalog_endpoint_returns_expected_shape():
+def test_catalog_endpoint_returns_expected_shape(monkeypatch, tmp_path):
+    from app import main
+
+    monkeypatch.setattr(main, "DATASET_PATH", tmp_path / "daily_demand.csv")
+
     response = client.get("/catalog")
+
     assert response.status_code == 200
-    assert {"productos", "bodegas", "producto_origen", "bodega_origen"} <= set(response.json().keys())
+
+    data = response.json()
+
+    assert set(data.keys()) == {
+        "productos",
+        "bodegas",
+        "producto_origen",
+        "bodega_origen"
+    }
+
+    assert data["productos"] == []
+    assert data["bodegas"] == []
+    assert data["producto_origen"] == {}
+    assert data["bodega_origen"] == {}
 
 
 def test_temporal_training_embargo_keeps_training_targets_before_test():

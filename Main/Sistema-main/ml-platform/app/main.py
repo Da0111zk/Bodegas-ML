@@ -47,7 +47,12 @@ def summary():
 @app.get("/catalog")
 def catalog():
     if not DATASET_PATH.exists():
-        return {"productos": [], "bodegas": []}
+        return {
+        "productos": [],
+        "bodegas": [],
+        "producto_origen": {},
+        "bodega_origen": {}
+    }
     df = pd.read_csv(DATASET_PATH, usecols=["producto_id", "bodega_id"])
     product_map_path = DATASET_PATH.parent / "product_mapping.csv"
     warehouse_map_path = DATASET_PATH.parent / "warehouse_mapping.csv"
