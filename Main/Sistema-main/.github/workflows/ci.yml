@@ -94,7 +94,12 @@ jobs:
       - name: Make Maven Wrapper executable
         working-directory: ${{ matrix.module }}
         run: chmod +x ./mvnw
-
+      - name: Diagnose Maven distribution download
+        run: |
+          echo "Checking Maven Central..."
+          curl -fSLI --connect-timeout 15 --max-time 30 \
+            https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.16/apache-maven-3.9.16-bin.zip
+        working-directory: Main/Sistema-main/${{ matrix.module }}
       - name: Run module tests
         working-directory: ${{ matrix.module }}
         run: ./mvnw -B -ntp -Dtest=${{ matrix.tests }} test
