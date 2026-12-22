@@ -23,6 +23,8 @@ El archivo `data/raw/m5-forecasting-accuracy.zip` (competencia M5 de Kaggle) no 
 8. **LLM opcional:** asistente con tool calling para consultar inventario o ejecutar el cálculo de reposición. Solo dispone de herramientas de lectura/cálculo; no crea órdenes ni modifica existencias.
 9. **Pytest + GitHub Actions:** pruebas rápidas y CI al modificar el módulo.
 
+Los cambios realizados dentro de `ml-platform/` activan automáticamente el workflow de CI mediante el evento `push`, siempre que se publiquen en la rama correspondiente.
+
 ## Ejecución con Docker Compose
 
 Desde `Sistema-Bodegas-main`:
