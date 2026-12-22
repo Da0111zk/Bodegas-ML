@@ -3,6 +3,7 @@ name: Project CI
 on:
   push:
     paths:
+      - ".github/workflows/ci.yml"
       - "Main/Sistema-main/ml-platform/**"
       - "Main/Sistema-main/eureka-server/**"
       - "Main/Sistema-main/ms-*/**"
@@ -11,6 +12,7 @@ on:
       - "Main/Sistema-main/.github/workflows/ci.yml"
   pull_request:
     paths:
+      - ".github/workflows/ci.yml"
       - "Main/Sistema-main/ml-platform/**"
       - "Main/Sistema-main/eureka-server/**"
       - "Main/Sistema-main/ms-*/**"
