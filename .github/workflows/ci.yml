@@ -118,4 +118,3 @@ jobs:
 
       - name: Validate ML Compose
         run: docker compose -f Main/Sistema-main/docker-compose.ml.yml config --quiet
-```
