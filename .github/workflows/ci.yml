@@ -1,3 +1,4 @@
+```yaml
 name: Project CI
 
 on:
@@ -9,7 +10,7 @@ on:
       - "Main/Sistema-main/ms-*/**"
       - "Main/Sistema-main/docker-compose*.yml"
       - "Main/Sistema-main/database/**"
-      - "Main/Sistema-main/.github/workflows/ci.yml"
+
   pull_request:
     paths:
       - ".github/workflows/ci.yml"
@@ -18,7 +19,7 @@ on:
       - "Main/Sistema-main/ms-*/**"
       - "Main/Sistema-main/docker-compose*.yml"
       - "Main/Sistema-main/database/**"
-      - "Main/Sistema-main/.github/workflows/ci.yml"
+
   workflow_dispatch:
 
 permissions:
@@ -28,9 +29,11 @@ jobs:
   python-tests:
     name: Python tests
     runs-on: ubuntu-latest
+
     defaults:
       run:
         working-directory: Main/Sistema-main/ml-platform
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -48,10 +51,12 @@ jobs:
       - name: Run tests
         run: python -m pytest -q
 
-  # Los contextLoads de microservicios con JPA requieren Oracle; aquí se ejecutan las pruebas unitarias aisladas.
+  # Los contextLoads de microservicios con JPA requieren Oracle;
+  # aquí se ejecutan las pruebas unitarias aisladas.
   java-tests:
     name: Java tests (${{ matrix.module }})
     runs-on: ubuntu-latest
+
     strategy:
       fail-fast: false
       matrix:
@@ -92,6 +97,7 @@ jobs:
           java-version: "21"
           cache: maven
           cache-dependency-path: "**/pom.xml"
+
       - name: Make Maven Wrapper executable
         working-directory: Main/Sistema-main/${{ matrix.module }}
         run: chmod +x ./mvnw
@@ -103,6 +109,7 @@ jobs:
   compose-validation:
     name: Docker Compose configuration
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -112,3 +119,4 @@ jobs:
 
       - name: Validate ML Compose
         run: docker compose -f Main/Sistema-main/docker-compose.ml.yml config --quiet
+```
