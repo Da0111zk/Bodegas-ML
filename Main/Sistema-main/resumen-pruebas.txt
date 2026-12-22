@@ -1,0 +1,13 @@
+eureka-server | Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.43 s -- in com.example.eureka_server.EurekaServerApplicationTests
+ms-ajuste | Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.576 s -- in com.example.ajustes.service.AjusteServiceTest
+ms-bodega | Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.160 s -- in com.example.ubicaciones.service.UbicacionServiceTest
+ms-categorias | Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.050 s -- in com.example.ms_categorias.service.ServicioCategoriaTest
+ms-egresos | Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.163 s -- in com.example.egresos.service.EgresosServiceTest
+ms-gateway | Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.61 s -- in ms.gateway.gateway.GatewayApplicationTests
+ms-ingresos | Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.006 s -- in com.example.ingresos.service.IngresoServiceTest
+ms-kardex | Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.836 s -- in com.example.kardex.controller.KardexControllerTest
+ms-kardex | Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.787 s -- in com.example.kardex.service.KardexServiceTest
+ms-producto | Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.256 s -- in com.example.ms_producto.service.ProductoServiceTest
+ms-proveedores | Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.616 s -- in com.example.ms_proveedores.service.ProveedorServiceTest
+ms-traslados | Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.141 s -- in com.example.traslados.service.TrasladoServiceTest
+ms-usuarios | Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.902 s -- in com.example.usuarios.service.UsuarioServiceTest

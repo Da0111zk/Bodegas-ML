@@ -1,0 +1,62 @@
+services:
+  ml-api:
+    build:
+      context: ./ml-platform
+      dockerfile: Dockerfile.api
+    container_name: bodegas-ml-api
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_MODE: m5_sales_synthetic_inventory
+      M5_STORES: CA_1,CA_2,CA_3
+      M5_TOP_ITEMS: 10
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json, urllib.request; data=json.load(urllib.request.urlopen('http://localhost:8000/health', timeout=3)); assert data.get('models_loaded') is True"
+      interval: 20s
+      timeout: 5s
+      retries: 30
+      start_period: 90s
+    restart: unless-stopped
+
+  ml-dashboard:
+    build:
+      context: ./ml-platform
+      dockerfile: Dockerfile.dashboard
+    container_name: bodegas-ml-dashboard
+    ports:
+      - "8050:8050"
+    environment:
+      ML_API_URL: http://ml-api:8000
+    depends_on:
+      ml-api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mlflow:
+    build:
+      context: ./ml-platform
+      dockerfile: Dockerfile.mlflow
+    container_name: bodegas-mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow-data:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+volumes:
+  mlflow-data:

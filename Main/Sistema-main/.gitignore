@@ -1,0 +1,29 @@
+# Secrets and Oracle wallet
+.env
+.env.*
+!.env.example
+wallet/
+Wallet*/
+*.p12
+*.sso
+*.jks
+*.key
+*.pem
+
+# Java / IDE
+**/target/
+.idea/
+.vscode/
+*.iml
+
+# Python / ML
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+**/venv/
+ml-platform/artifacts/*.joblib
+ml-platform/data/*.csv
+
+# OS
+.DS_Store
+Thumbs.db

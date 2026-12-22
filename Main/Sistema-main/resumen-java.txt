@@ -1,0 +1,14 @@
+  Write-Host "===== $($m.Key) ====="
+  if ($LASTEXITCODE -ne 0) { Write-Host "FALLO: $($m.Key)" -ForegroundColor Red }
+===== eureka-server =====
+===== ms-gateway =====
+===== ms-categorias =====
+===== ms-bodega =====
+===== ms-usuarios =====
+===== ms-producto =====
+===== ms-proveedores =====
+===== ms-ingresos =====
+===== ms-egresos =====
+===== ms-kardex =====
+===== ms-ajuste =====
+===== ms-traslados =====

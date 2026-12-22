@@ -1,0 +1,7 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir dash==2.18.2 plotly==5.24.1 requests==2.32.3 pandas==2.2.3
+COPY dashboard ./dashboard
+EXPOSE 8050
+CMD ["python", "dashboard/app.py"]

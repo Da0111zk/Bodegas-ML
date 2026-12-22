@@ -1,0 +1,113 @@
+name: Project CI
+
+on:
+  push:
+    paths:
+      - "ml-platform/**"
+      - "eureka-server/**"
+      - "ms-*/**"
+      - "docker-compose*.yml"
+      - "database/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "ml-platform/**"
+      - "eureka-server/**"
+      - "ms-*/**"
+      - "docker-compose*.yml"
+      - "database/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    name: Python tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ml-platform
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: ml-platform/requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest -q
+
+  # Los contextLoads de microservicios con JPA requieren Oracle; aquí se ejecutan las pruebas unitarias aisladas.
+  java-tests:
+    name: Java tests (${{ matrix.module }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - module: eureka-server
+            tests: EurekaServerApplicationTests
+          - module: ms-gateway
+            tests: GatewayApplicationTests
+          - module: ms-categorias
+            tests: ServicioCategoriaTest
+          - module: ms-bodega
+            tests: UbicacionServiceTest
+          - module: ms-usuarios
+            tests: UsuarioServiceTest
+          - module: ms-producto
+            tests: ProductoServiceTest
+          - module: ms-proveedores
+            tests: ProveedorServiceTest
+          - module: ms-ingresos
+            tests: IngresoServiceTest
+          - module: ms-egresos
+            tests: EgresosServiceTest
+          - module: ms-kardex
+            tests: KardexServiceTest,KardexControllerTest
+          - module: ms-ajuste
+            tests: AjusteServiceTest
+          - module: ms-traslados
+            tests: TrasladoServiceTest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: "**/pom.xml"
+
+      - name: Make Maven Wrapper executable
+        working-directory: ${{ matrix.module }}
+        run: chmod +x ./mvnw
+
+      - name: Run module tests
+        working-directory: ${{ matrix.module }}
+        run: ./mvnw -B -ntp -Dtest=${{ matrix.tests }} test
+
+  compose-validation:
+    name: Docker Compose configuration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate backend Compose
+        run: docker compose -f docker-compose.yml config --quiet
+
+      - name: Validate ML Compose
+        run: docker compose -f docker-compose.ml.yml config --quiet
